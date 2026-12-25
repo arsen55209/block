@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рандомайзер Brawl Stars</title>
+<style>
+ body{font-family:sans-serif;background:#1b1b3a;color:#fff;text-align:center;padding:20px}
+ h1{color:#ffd400}
+ button{font-size:22px;padding:14px 28px;border:0;border-radius:12px;background:#ffd400;cursor:pointer;font-weight:bold}
+ .card{max-width:420px;margin:24px auto;background:#2d2d5f;border-radius:16px;padding:18px;font-size:20px;line-height:1.8}
+ .card b{color:#ffd400}
+</style>
+</head>
+<body>
+<h1>Рандомайзер Brawl Stars</h1>
+<button onclick="roll()">Крутить!</button>
+<div class="card" id="out">Нажми кнопку</div>
+<script>
+const maps=["Тройной ручей","Скалистая аллея","Горящий круг","Открытая местность","Двойная расправа","Падающая звезда","Пещера гоблинов","Паучья нора"];
+const brawlers=["Шелли","Кольт","Булл","Брок","Эль Примо","Барли","Поко","Роза","Джесси","Дайнамайк","Тик","8-бит","Рико","Дэррил","Пенни","Карл","Джеки","Гас","Боу","Пайпер","Пэм","Фрэнк","Биби","Нита","Мортис","Тара","Спайк","Кроу","Леон","Сэнди","Эмз","Мэг","Рэйчел"];
+const gears=["Урон","Здоровье","Скорость","Щит","Зрение","Перезарядка гаджета","Скорость перезарядки","Сопротивление"];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function roll(){
+ const g1=pick(gears);
+ let g2=pick(gears);
+ while(g2===g1)g2=pick(gears);
+ document.getElementById("out").innerHTML=
+  "<b>Карта:</b> "+pick(maps)+
+  "<br><b>Боец:</b> "+pick(brawlers)+
+  "<br><b>Гаджет:</b> номер "+(1+Math.floor(Math.random()*2))+
+  "<br><b>Стар пауэр:</b> номер "+(1+Math.floor(Math.random()*2))+
+  "<br><b>Гиры:</b> "+g1+" и "+g2;
+}
+</script>
+</body>
+</html>
+
+
+
+
+
